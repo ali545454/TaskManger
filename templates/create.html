@@ -3,27 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <title>Create Task</title>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <link rel="stylesheet" href="/static/task.css">
 </head>
 <body>
+
+  <aside class="sidebar">
+    <div class="profile">
+      <img src="https://i.ibb.co/0F9Y0X0/avatar.png" alt="Profile">
+      <h3>Welcome, Ali</h3>
+      <a href="../templates/profile.html" class="profile-btn"><i class="fa-solid fa-user"></i> My Profile</a>
+    </div>
+    <ul class="menu">
+      <li><a href="/"><i class="fa-solid fa-list-check"></i> Tasks</a></li>
+      <li><a href="/create"><i class="fa-solid fa-square-plus"></i> Create Task</a></li>
+    </ul>
+  </aside>
+
   <div class="container">
-    <h1>Create New Task</h1>
+    <h1><i class="fa-solid fa-square-plus"></i> Create New Task</h1>
 
-    <form action="/create" method="post">
-      <label>Title:</label>
-      <input type="text" name="title" required>
+    <form class="form-box" action="/create" method="post">
+      <label><i class="fa-solid fa-heading"></i> Title:</label>
+      <input type="text" name="title" placeholder="Enter task title" required>
 
-      <label>Description:</label>
-      <textarea name="description" rows="4" required></textarea>
+      <label><i class="fa-solid fa-align-left"></i> Description:</label>
+      <textarea name="description" rows="4" placeholder="Describe the task" required></textarea>
 
-      <label>Status:</label>
-      <input type="text" name="status" value="Pending">
+      <label><i class="fa-solid fa-flag"></i> Status:</label>
+      <select name="status">
+        <option value="Pending" selected>Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
 
-      <button type="submit">Save Task</button>
+      <button class="button" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save Task</button>
     </form>
 
-    <br>
-    <a class="button" href="/">⬅ Back</a>
+    <a class="button back-btn" href="/"><i class="fa-solid fa-arrow-left"></i> Back</a>
   </div>
+
 </body>
 </html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Profile</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="/static/task.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="profile">
+      <img src="https://i.ibb.co/0F9Y0X0/avatar.png" alt="Profile">
+      <h3>Welcome, {{ user.name }}</h3>
+      <a href="/profile" class="profile-btn"><i class="fa-solid fa-user"></i> My Profile</a>
+    </div>
+    <ul class="menu">
+      <li><a href="/"><i class="fa-solid fa-list-check"></i> Tasks</a></li>
+      <li><a href="/create"><i class="fa-solid fa-square-plus"></i> Create Task</a></li>
+    </ul>
+  </aside>
+
+  <div class="container">
+    <!-- Cover Photo -->
+    <div class="cover-photo">
+      <img src="https://i.ibb.co/3k5Q1S6/cover.jpg" alt="Cover Photo">
+    </div>
+
+    <div class="profile-content">
+      <div class="avatar-section">
+        <img class="avatar" src="{{ user.avatar_url }}" alt="Avatar">
+        <h2>{{ user.name }}</h2>
+        <p>Joined: {{ user.joined_date }}</p>
+        <button class="button logout-btn" onclick="window.location.href='/logout'">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+
+      <div class="stats">
+        <div class="stat-box">
+          <i class="fa-solid fa-clipboard-list"></i>
+          <span class="stat-number">{{ user.task_count }}</span>
+          <span class="stat-label">Tasks</span>
+        </div>
+        <div class="stat-box">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span class="stat-number">{{ user.joined_days }} Days</span>
+          <span class="stat-label">Since Joined</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

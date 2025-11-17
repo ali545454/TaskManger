@@ -3,27 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <title>Edit Task</title>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <link rel="stylesheet" href="/static/task.css">
 </head>
 <body>
-  <div class="container">
-    <h1>Edit Task</h1>
 
-    <form action="/edit/{{task.id}}" method="post">
-      <label>Title:</label>
+  <aside class="sidebar">
+    <div class="profile">
+      <img src="https://i.ibb.co/0F9Y0X0/avatar.png" alt="Profile">
+      <h3>Welcome, Ali</h3>
+      <a href="/profile" class="profile-btn"><i class="fa-solid fa-user"></i> My Profile</a>
+    </div>
+    <ul class="menu">
+      <li><a href="/"><i class="fa-solid fa-list-check"></i> Tasks</a></li>
+      <li><a href="/create"><i class="fa-solid fa-square-plus"></i> Create Task</a></li>
+    </ul>
+  </aside>
+
+  <div class="container">
+    <h1><i class="fa-solid fa-pen-to-square"></i> Edit Task</h1>
+
+    <form class="form-box" action="/edit/{{task.id}}" method="post">
+      <label><i class="fa-solid fa-heading"></i> Title:</label>
       <input type="text" name="title" value="{{task.title}}" required>
 
-      <label>Description:</label>
+      <label><i class="fa-solid fa-align-left"></i> Description:</label>
       <textarea name="description" rows="4" required>{{task.description}}</textarea>
 
-      <label>Status:</label>
-      <input type="text" name="status" value="{{task.status}}">
+      <label><i class="fa-solid fa-flag"></i> Status:</label>
+      <select name="status">
+        <option value="Pending" {% if task.status == 'Pending' %}selected{% endif %}>Pending</option>
+        <option value="In Progress" {% if task.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+        <option value="Completed" {% if task.status == 'Completed' %}selected{% endif %}>Completed</option>
+      </select>
 
-      <button type="submit">Update Task</button>
+      <button class="button" type="submit"><i class="fa-solid fa-arrows-rotate"></i> Update Task</button>
     </form>
 
-    <br>
-    <a class="button" href="/">⬅ Back</a>
+    <a class="button back-btn" href="/"><i class="fa-solid fa-arrow-left"></i> Back</a>
   </div>
+
 </body>
 </html>

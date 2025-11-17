@@ -3,13 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <title>Task Manager</title>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <link rel="stylesheet" href="/static/task.css">
 </head>
 <body>
-  <div class="container">
-    <h1>Task Manager</h1>
+  <aside class="sidebar">
+    <div class="profile">
+      <img src="https://i.ibb.co/0F9Y0X0/avatar.png" alt="Profile">
+      <h3>Welcome, Ali</h3>
+      <a href="./profile.html" class="profile-btn"><i class="fa-solid fa-user"></i> My Profile</a>
+    </div>
+    <ul class="menu">
+      <li><a href="/"><i class="fa-solid fa-list-check"></i> Tasks</a></li>
+      <li><a href="/create"><i class="fa-solid fa-square-plus"></i> Create Task</a></li>
+    </ul>
+    <a href="#" class="logout-btn"><i class="fa-solid fa-look"></i> Logout </a>
+  </aside>
 
-    <a class="button" href="./create.html">+ Add New Task</a>
+  <div class="container">
+    <h1><i class="fa-solid fa-clipboard-list"></i> Task Manager</h1>
+
+    <a class="button" href="./create.html"><i class="fa-solid fa-plus"></i> Add New Task</a>
 
     <table>
       <thead>
@@ -20,14 +37,14 @@
           <th>Actions</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody id="task-table">
         <tr>
           <td>Study Flask</td>
           <td>Finish CRUD functionality</td>
-          <td>Pending</td>
+          <td><span class="status pending">Pending</span></td>
           <td class="action-links">
-            <a href="./edit.html">Edit</a>
-            <a href="/delete/1">Delete</a>
+            <a class="edit" href="./edit.html"><i class="fa-solid fa-pen-to-square"></i></a>
+            <a class="delete" href="/delete/1"><i class="fa-solid fa-trash"></i></a>
           </td>
         </tr>
       </tbody>
